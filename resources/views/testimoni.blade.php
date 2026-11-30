@@ -23,23 +23,13 @@
             <div class="testimonial-card">
 
                 <div class="testimonial-avatar">
-                    {{ mb_substr($testimonial['name'], 0, 1) }}
+                    {{ mb_substr($testimonial->name, 0, 1) }}
                 </div>
 
-                <h3>{{ $testimonial['name'] }}</h3>
+                <h3>{{ $testimonial->name }}</h3>
 
                 <span class="testimonial-quote-mark">&ldquo;</span>
-                <p class="testimonial-text">"{{ $testimonial['testimonial'] }}"</p>
-                @if (!empty($testimonial['items']))
-                    <div class="testimonial-items">
-                        <span>Items ordered:</span>
-                        <div class="testimonial-tags">
-                            @foreach ($testimonial['items'] as $item)
-                                <span class="testimonial-tag">{{ $item }}</span>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
+                <p class="testimonial-text">"{{ $testimonial->testimonial }}"</p>
 
             </div>
         @empty

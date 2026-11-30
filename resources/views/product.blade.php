@@ -29,17 +29,17 @@
                 <div class="product-card">
 
                     <div class="product-image">
-                        <img src="{{ asset('mydesign/images/' . $product['image']) }}" alt="{{ $product['name'] }}">
+                        <img src="{{ asset('mydesign/images/' . $product->image) }}" alt="{{ $product->name }}">
                     </div>
 
                     <div class="product-info">
-                        <span class="product-category">{{ $product['category'] }}</span>
+                        <span class="product-category">{{ $product->category->name }}</span>
 
-                        <h3>{{ $product['name'] }}</h3>
+                        <h3>{{ $product->name }}</h3>
 
-                        <p>{{ $product['description'] }}</p>
+                        <p>{{ $product->description }}</p>
 
-                        <a href="{{ $product['whatsapp'] }}" target="_blank" rel="noopener noreferrer" class="product-link">
+                        <a href="{{ $product->whatsappLink() }}" target="_blank" rel="noopener noreferrer" class="product-link">
                             Ask via WhatsApp
                         </a>
                     </div>
