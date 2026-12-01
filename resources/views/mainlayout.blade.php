@@ -17,6 +17,23 @@
 
 <body>
 
+    @guest
+        <a href="{{ route('login') }}" class="login-bar">
+            <span class="login-bar-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3C6.5 3 2 6.6 2 11c0 2.2 1.1 4.2 2.9 5.6L4 21l4.6-1.7c1.1.3 2.2.5 3.4.5 5.5 0 10-3.6 10-8S17.5 3 12 3Z" fill="currentColor"/>
+                </svg>
+            </span>
+
+            <span class="login-bar-text">
+                <strong>Login atau daftar akun Findora</strong>
+                <span>Simpan profil dan data akun kamu di Findora.</span>
+            </span>
+
+            <span class="login-bar-action">Masuk &rarr;</span>
+        </a>
+    @endguest
+
     @include('navbar')
 
     <main>

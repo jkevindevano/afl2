@@ -342,7 +342,7 @@ button:focus-visible {
 }
 
 .product-section {
-    padding: 0 7% 90px;
+    padding: 40px 7% 90px;
 }
 
 .product-card {
@@ -358,12 +358,16 @@ button:focus-visible {
 }
 
 .product-image {
+    position: relative;
+    width: 100%;
     aspect-ratio: 1 / 1;
-    background-color: var(--surface);
-    padding: 30px;
+    overflow: hidden;
 }
 
 .product-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
     height: 100%;
     object-fit: contain;
 }
@@ -475,32 +479,6 @@ button:focus-visible {
     color: var(--muted);
 }
 
-.testimonial-items {
-    margin-top: 25px;
-    padding-top: 20px;
-    border-top: 1px solid var(--surface-alt);
-}
-
-.testimonial-items > span {
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.testimonial-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 12px;
-}
-
-.testimonial-tag {
-    padding: 6px 14px;
-    border-radius: 999px;
-    background-color: var(--surface-alt);
-    color: var(--accent-dark);
-    font-size: 12px;
-}
-
 .testimonial-empty {
     grid-column: 1 / -1;
     text-align: center;
@@ -586,15 +564,501 @@ button:focus-visible {
     }
 
     .product-section {
-        padding: 0 6% 60px;
+        padding: 40px 6% 60px;
     }
 
     .product-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 32px;
     }
+}
 
-    .product-image {
-        padding: 20px;
+
+/* =========================
+   LOGIN BAR
+   ========================= */
+
+.login-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 7%;
+    background-color: var(--dark);
+    color: #fff;
+    font-size: 13px;
+    transition: background-color 0.2s ease;
+}
+
+.login-bar:hover {
+    background-color: #46343C;
+}
+
+.login-bar-icon {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--navbar);
+    color: var(--dark);
+}
+
+.login-bar-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.login-bar-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.login-bar-text strong {
+    font-size: 14px;
+    color: var(--navbar);
+}
+
+.login-bar-text span {
+    font-size: 12px;
+    color: #E8DDE1;
+}
+
+.login-bar-action {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background-color: var(--navbar);
+    color: var(--dark);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+/* =========================
+   NAVBAR ACCOUNT
+   ========================= */
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-login,
+.nav-account {
+    padding: 12px 18px;
+    border: 1px solid var(--dark);
+    font-size: 13px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-login:hover,
+.nav-account:hover {
+    background-color: var(--dark);
+    color: #fff;
+}
+
+.nav-account {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+}
+
+.nav-account svg {
+    width: 22px;
+    height: 22px;
+}
+
+
+/* =========================
+   LOGIN & REGISTER PAGE
+   ========================= */
+
+.auth-page {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, var(--navbar) 0%, var(--navbar) 60%, var(--dark) 60%, var(--dark) 100%);
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 580px;
+}
+
+.auth-card {
+    padding: 50px;
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    box-shadow: 0 24px 60px rgba(81, 61, 69, 0.22);
+}
+
+.auth-logo {
+    display: block;
+    margin-bottom: 30px;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.auth-logo span {
+    color: var(--accent);
+}
+
+.auth-eyebrow {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.auth-title {
+    margin: 12px 0 10px;
+    font-size: 40px;
+    text-align: center;
+}
+
+.auth-title em {
+    color: var(--accent);
+}
+
+.auth-subtitle {
+    margin-bottom: 30px;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+    color: var(--muted);
+}
+
+.form-field {
+    margin-bottom: 18px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    color: var(--text);
+}
+
+.form-field label span {
+    font-weight: normal;
+    color: var(--muted);
+}
+
+.form-input {
+    width: 100%;
+    padding: 17px 18px;
+    border: 0;
+    border-radius: var(--radius);
+    background-color: var(--surface-alt);
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+}
+
+.form-input::placeholder {
+    color: #9B878E;
+}
+
+.form-input:focus {
+    outline: 2px solid var(--accent-soft);
+    outline-offset: 1px;
+}
+
+.form-error {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #8C3B4A;
+}
+
+.form-success {
+    margin-bottom: 20px;
+    padding: 12px 15px;
+    background-color: var(--navbar);
+    color: var(--dark);
+    font-size: 13px;
+    text-align: center;
+}
+
+.form-button {
+    width: 100%;
+    padding: 17px;
+    border: 0;
+    border-radius: var(--radius);
+    background-color: var(--dark);
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.form-button:hover {
+    background-color: var(--accent-dark);
+}
+
+.auth-switch {
+    margin-top: 24px;
+    font-size: 13px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.auth-switch a {
+    border-bottom: 1px solid var(--accent-soft);
+    color: var(--accent-dark);
+    font-weight: bold;
+}
+
+.auth-switch a:hover {
+    border-color: var(--dark);
+    color: var(--dark);
+}
+
+
+/* =========================
+   ACCOUNT PAGE
+   ========================= */
+
+.account-section {
+    padding: 70px 20px 90px;
+    background: linear-gradient(135deg, var(--navbar) 0%, #F6D9E8 55%, var(--surface-alt) 100%);
+}
+
+.account-card {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 45px;
+    background-color: var(--surface);
+    box-shadow: 0 18px 50px rgba(81, 61, 69, 0.12);
+}
+
+.account-card h1 {
+    margin: 12px 0 10px;
+    font-size: 42px;
+}
+
+.account-card h1 em {
+    color: var(--accent);
+}
+
+.account-intro {
+    margin-bottom: 28px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.danger-zone {
+    margin-top: 36px;
+    padding-top: 25px;
+    border-top: 1px solid var(--surface-alt);
+}
+
+.danger-zone h2 {
+    font-size: 20px;
+}
+
+.danger-zone p {
+    margin: 8px 0 16px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn-danger,
+.btn-logout {
+    padding: 12px 18px;
+    border: 1px solid var(--dark);
+    background-color: transparent;
+    color: var(--dark);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-danger {
+    border-color: #A34A5C;
+    color: #A34A5C;
+}
+
+.btn-logout:hover {
+    background-color: var(--dark);
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background-color: #A34A5C;
+    color: #fff;
+}
+
+
+/* =========================
+   ADMIN DATA PAGE
+   ========================= */
+
+.data-section {
+    min-height: 60vh;
+    padding: 70px 7% 90px;
+}
+
+.data-heading {
+    max-width: 720px;
+    margin-bottom: 30px;
+}
+
+.data-heading h1 {
+    margin: 12px 0 10px;
+    font-size: 46px;
+}
+
+.data-heading h1 em {
+    color: var(--accent);
+}
+
+.data-heading p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.data-table-wrap {
+    overflow-x: auto;
+    background-color: var(--surface);
+    box-shadow: 0 12px 35px rgba(81, 61, 69, 0.08);
+}
+
+.data-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--surface-alt);
+    font-size: 13px;
+    text-align: left;
+}
+
+.data-table th {
+    background-color: var(--navbar);
+    color: var(--dark);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.data-table tbody tr:hover {
+    background-color: #FDF9FB;
+}
+
+.data-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background-color: var(--surface-alt);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.data-badge.is-admin {
+    background-color: var(--navbar);
+    color: var(--dark);
+}
+
+.data-muted {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.data-empty {
+    padding: 30px !important;
+    text-align: center !important;
+    color: var(--muted);
+}
+
+.btn-small-danger {
+    padding: 7px 12px;
+    border: 1px solid #A34A5C;
+    background-color: transparent;
+    color: #A34A5C;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-small-danger:hover {
+    background-color: #A34A5C;
+    color: #fff;
+}
+
+@media (max-width: 640px) {
+    .login-bar {
+        flex-wrap: wrap;
+        padding: 12px 6%;
+    }
+
+    .login-bar-action {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-actions {
+        gap: 6px;
+    }
+
+    .nav-login {
+        padding: 10px 12px;
+    }
+
+    .nav-account {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+    }
+
+    .data-heading h1 {
+        font-size: 34px;
+    }
+
+    .auth-card {
+        padding: 32px 24px;
+    }
+
+    .auth-title {
+        font-size: 32px;
+    }
+
+    .account-card {
+        padding: 30px 22px;
+    }
+
+    .account-card h1 {
+        font-size: 34px;
     }
 }

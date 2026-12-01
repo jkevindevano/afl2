@@ -9,12 +9,8 @@ class ProductController extends Controller
 {
     public function index(): View
     {
-        $products = Product::getAll();
+        $products = Product::with('category')->get();
 
-        foreach ($products as $index => $product) {
-            $products[$index]['whatsapp'] = Product::whatsappLink($product['name']);
-        }
-
-        return view('product', ['products' => $products]);
+        return view('product', compact('products'));
     }
 }
