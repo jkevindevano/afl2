@@ -6,12 +6,15 @@
 
     <div class="nav-links">
         @foreach (['home' => 'Home', 'product' => 'Product', 'testimoni' => 'Testimoni'] as $name => $label)
+            @continue(auth()->user()?->is_admin && $name === 'product')
+
             <a href="{{ route($name) }}" @class(['active' => request()->routeIs($name)])>{{ $label }}</a>
         @endforeach
 
         @auth
             @if (auth()->user()->is_admin)
                 <a href="{{ route('data.index') }}" @class(['active' => request()->routeIs('data.*')])>Data</a>
+                <a href="{{ route('admin.products.index') }}" @class(['active' => request()->routeIs('admin.products.*')])>Kelola Produk</a>
             @endif
         @endauth
     </div>

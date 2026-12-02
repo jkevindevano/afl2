@@ -24,12 +24,29 @@
 
     <section class="product-section">
 
+        <nav class="product-filters" aria-label="Filter produk berdasarkan kategori">
+
+            <a href="{{ route('product') }}" @class(['product-filter', 'active' => $selectedCategory === null])>
+                All Product
+            </a>
+
+            @foreach ($categories as $category)
+                <a
+                    href="{{ route('product', ['category' => $category->id]) }}"
+                    @class(['product-filter', 'active' => $selectedCategory?->id === $category->id])
+                >
+                    {{ $category->name }}
+                </a>
+            @endforeach
+
+        </nav>
+
         <div class="product-grid">
             @foreach ($products as $product)
                 <div class="product-card">
 
                     <div class="product-image">
-                        <img src="{{ asset('mydesign/images/' . $product->image) }}" alt="{{ $product->name }}">
+                        <img src="{{ $product->image_url }}" alt="{{ $product->name }}">
                     </div>
 
                     <div class="product-info">
@@ -47,6 +64,10 @@
                 </div>
             @endforeach
         </div>
+
+        @if ($products->isEmpty())
+            <p class="product-empty">Belum ada produk pada kategori ini.</p>
+        @endif
 
         <p class="product-note">
             Can't find what you're looking for? We take orders by request.

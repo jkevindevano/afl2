@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 
 class Product extends Model
 {
@@ -16,6 +17,18 @@ class Product extends Model
         'image',
         'description',
     ];
+
+    /**
+     * URL gambar produk, baik gambar bawaan maupun hasil upload admin.
+     */
+    public function getImageUrlAttribute(): string
+    {
+        if (str_starts_with($this->image, 'products/')) {
+            return Storage::disk('public')->url($this->image);
+        }
+
+        return asset('mydesign/images/'.$this->image);
+    }
 
     /**
      * Setiap produk dimiliki oleh satu kategori.

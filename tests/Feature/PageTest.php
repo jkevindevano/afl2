@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Category;
 use App\Models\Product;
 use App\Models\Testimonial;
 use App\Models\User;
@@ -56,7 +57,7 @@ class PageTest extends TestCase
         $response->assertSee($product->name);
         $response->assertSee($product->category->name);
         $response->assertSee($product->description);
-        $response->assertSee(asset('mydesign/images/'.$product->image), escape: false);
+        $response->assertSee($product->image_url, escape: false);
     }
 
     public function test_product_page_has_whatsapp_order_link(): void
@@ -69,6 +70,81 @@ class PageTest extends TestCase
 
         $response->assertOk();
         $response->assertSee($product->whatsappLink(), escape: false);
+    }
+
+    public function test_product_page_shows_category_filters(): void
+    {
+        Category::factory()->create(['name' => 'Tas']);
+        Category::factory()->create(['name' => 'Tumbler']);
+        Category::factory()->create(['name' => 'Cosmetic']);
+        Category::factory()->create(['name' => 'Jaket']);
+        Category::factory()->create(['name' => 'Sendal']);
+
+        $response = $this->get(route('product'));
+
+        $response->assertOk();
+        $response->assertSee('All Product');
+        $response->assertSee('Tas');
+        $response->assertSee('Tumbler');
+        $response->assertSee('Cosmetic');
+        $response->assertSee('Jaket');
+        $response->assertSee('Sendal');
+    }
+
+    public function test_product_page_can_be_filtered_by_category(): void
+    {
+        $tas = Category::factory()->create(['name' => 'Tas']);
+        $tumbler = Category::factory()->create(['name' => 'Tumbler']);
+
+        $tasProduct = Product::factory()->for($tas)->create(['name' => 'Tas Pilihan']);
+        $tumblerProduct = Product::factory()->for($tumbler)->create(['name' => 'Tumbler Lain']);
+
+        $response = $this->get(route('product', ['category' => $tas->id]));
+
+        $response->assertOk();
+        $response->assertSee($tasProduct->name);
+        $response->assertDontSee($tumblerProduct->name);
+    }
+
+    public function test_product_page_returns_not_found_for_an_unknown_category(): void
+    {
+        $this->get(route('product', ['category' => 99999]))->assertNotFound();
+    }
+
+    public function test_regular_user_can_open_the_public_product_page(): void
+    {
+        $user = User::factory()->create();
+        $product = Product::factory()->create(['name' => 'Produk Untuk User']);
+
+        $response = $this->actingAs($user)->get(route('product'));
+
+        $response->assertOk();
+        $response->assertSee($product->name);
+    }
+
+    public function test_admin_cannot_open_the_public_product_page(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)
+            ->get(route('product'))
+            ->assertForbidden();
+    }
+
+    public function test_product_link_is_hidden_for_admin_in_navigation(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $user = User::factory()->create();
+
+        $this->actingAs($admin)
+            ->get(route('home'))
+            ->assertOk()
+            ->assertDontSee(route('product'), escape: false);
+
+        $this->actingAs($user)
+            ->get(route('home'))
+            ->assertOk()
+            ->assertSee(route('product'), escape: false);
     }
 
     public function test_testimonial_page_lists_testimonials(): void
