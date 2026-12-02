@@ -22,17 +22,17 @@
 
     </section>
 
-    <section class="product-section">
+    <section class="product-section" id="catalog">
 
         <nav class="product-filters" aria-label="Filter produk berdasarkan kategori">
 
-            <a href="{{ route('product') }}" @class(['product-filter', 'active' => $selectedCategory === null])>
+            <a href="{{ route('product').'#catalog' }}" @class(['product-filter', 'active' => $selectedCategory === null])>
                 All Product
             </a>
 
             @foreach ($categories as $category)
                 <a
-                    href="{{ route('product', ['category' => $category->id]) }}"
+                    href="{{ route('product', ['category' => $category->id]).'#catalog' }}"
                     @class(['product-filter', 'active' => $selectedCategory?->id === $category->id])
                 >
                     {{ $category->name }}
