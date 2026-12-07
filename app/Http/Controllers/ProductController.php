@@ -22,6 +22,11 @@ class ProductController extends Controller
             $products->whereBelongsTo($selectedCategory);
         }
 
+        $search = $request->query('search', '');
+        if ($search !== '') {
+            $products->where('name', 'like', '%' . $search . '%');
+        }
+
         return view('product', [
             'categories' => $categories,
             'products' => $products->get(),

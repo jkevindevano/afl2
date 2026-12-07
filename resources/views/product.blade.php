@@ -41,6 +41,28 @@
 
         </nav>
 
+        <form action="{{ route('product') }}#catalog" method="GET" class="product-search" style="margin: 20px 0; display: flex; gap: 8px; justify-content: center;">
+            @if ($selectedCategory)
+                <input type="hidden" name="category" value="{{ $selectedCategory->id }}">
+            @endif
+
+            <input
+                type="text"
+                name="search"
+                value="{{ request('search') }}"
+                placeholder="Cari nama produk..."
+                style="padding: 8px 12px; width: 250px;"
+            >
+
+            <button type="submit" class="btn-primary">Search</button>
+
+            @if (request('search'))
+                <a href="{{ route('product', $selectedCategory ? ['category' => $selectedCategory->id] : []) }}#catalog" style="align-self: center;">
+                    Reset
+                </a>
+            @endif
+        </form>
+
         <div class="product-grid">
             @foreach ($products as $product)
                 <div class="product-card">
