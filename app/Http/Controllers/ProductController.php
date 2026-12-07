@@ -30,6 +30,11 @@ class ProductController extends Controller
             $productsQuery->whereBelongsTo($selectedCategory);
         }
 
+        $search = $request->query('search', '');
+        if ($search !== '') {
+            $products->where('name', 'like', '%' . $search . '%');
+        }
+
         // Paginate after filtering so the page count matches the result.
         $products = $productsQuery
             ->paginate(self::PRODUCTS_PER_PAGE)
