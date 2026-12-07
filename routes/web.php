@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DataController;
 use App\Http\Controllers\HomeController;
@@ -32,4 +33,9 @@ Route::middleware('auth')->group(function () {
     // Hanya admin yang bisa membuka halaman Data.
     Route::get('/data', [DataController::class, 'index'])->name('data.index');
     Route::delete('/data/{user}', [DataController::class, 'destroy'])->name('data.destroy');
+
+    // Hanya admin yang bisa mengelola produk.
+    Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::resource('products', AdminProductController::class)->except('show');
+    });
 });

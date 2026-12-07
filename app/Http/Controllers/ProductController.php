@@ -2,15 +2,30 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $products = Product::with('category')->get();
+        abort_if($request->user()?->is_admin, 403);
 
-        return view('product', compact('products'));
+        $categories = Category::orderBy('name')->get();
+        $selectedCategory = null;
+        $products = Product::with('category');
+
+        if ($request->filled('category')) {
+            $selectedCategory = Category::findOrFail($request->integer('category'));
+            $products->whereBelongsTo($selectedCategory);
+        }
+
+        return view('product', [
+            'categories' => $categories,
+            'products' => $products->get(),
+            'selectedCategory' => $selectedCategory,
+        ]);
     }
 }
