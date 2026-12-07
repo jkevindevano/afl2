@@ -34,7 +34,7 @@ class AccountController extends Controller
 
         $user->save();
 
-        return back()->with('success', 'Akun berhasil diperbarui.');
+        return back()->with('success', 'Account updated successfully.');
     }
 
     public function destroy(Request $request): RedirectResponse
@@ -49,6 +49,6 @@ class AccountController extends Controller
 
         return redirect()
             ->route('login')
-            ->with('success', 'Akun berhasil dihapus.');
+            ->with('success', 'Account deleted successfully.');
     }
 }

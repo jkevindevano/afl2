@@ -1,7 +1,7 @@
 @extends('mainlayout')
 
-@section('title', 'Akun Saya | Findora')
-@section('description', 'Kelola nama, email, dan password akun Findora kamu.')
+@section('title', 'My Account | Findora')
+@section('description', 'Manage your Findora account name, email, and password.')
 
 @section('main_content')
 
@@ -11,10 +11,10 @@
 
             <span class="eyebrow">FINDORA ACCOUNT</span>
 
-            <h1>Akun <em>Saya.</em></h1>
+            <h1>My <em>Account.</em></h1>
 
             <p class="account-intro">
-                Di halaman ini kamu bisa melihat, mengubah, dan menghapus data akun.
+                On this page you can view, update, and delete your account details.
             </p>
 
             @if (session('success'))
@@ -27,7 +27,7 @@
                 @method('PUT')
 
                 <div class="form-field">
-                    <label for="name">Nama</label>
+                    <label for="name">Name</label>
                     <input id="name" class="form-input" type="text" name="name" value="{{ old('name', $user->name) }}" required>
 
                     @error('name')
@@ -45,7 +45,7 @@
                 </div>
 
                 <div class="form-field">
-                    <label for="password">Password baru <span>(kosongkan jika tidak diubah)</span></label>
+                    <label for="password">New password <span>(leave blank to keep it unchanged)</span></label>
                     <input id="password" class="form-input" type="password" name="password" placeholder="••••••••">
 
                     @error('password')
@@ -54,21 +54,21 @@
                 </div>
 
                 <div class="form-field">
-                    <label for="password_confirmation">Ulangi password baru</label>
+                    <label for="password_confirmation">Repeat new password</label>
                     <input id="password_confirmation" class="form-input" type="password" name="password_confirmation" placeholder="••••••••">
                 </div>
 
                 <button type="submit" class="form-button">
-                    SIMPAN PERUBAHAN
+                    SAVE CHANGES
                 </button>
 
             </form>
 
             <div class="danger-zone">
 
-                <h2>Hapus akun</h2>
+                <h2>Delete account</h2>
 
-                <p>Logout dari akun ini, atau hapus akun secara permanen.</p>
+                <p>Log out of this account, or delete it permanently.</p>
 
                 <div class="account-actions">
 
@@ -82,13 +82,13 @@
 
                     </form>
 
-                    <form method="POST" action="{{ route('account.destroy') }}" onsubmit="return confirm('Yakin ingin menghapus akun?')">
+                    <form method="POST" action="{{ route('account.destroy') }}" onsubmit="return confirm('Are you sure you want to delete your account?')">
 
                         @csrf
                         @method('DELETE')
 
                         <button type="submit" class="btn-danger">
-                            Hapus Akun
+                            Delete Account
                         </button>
 
                     </form>

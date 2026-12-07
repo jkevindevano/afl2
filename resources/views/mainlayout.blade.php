@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="@yield('description', 'Findora personal shopping dan jasa titip. Discover more, shop easier.')">
+    <meta name="description" content="@yield('description', 'Findora personal shopping and proxy buying. Discover more, shop easier.')">
 
     <title>@yield('title', 'Findora')</title>
 
@@ -26,11 +26,11 @@
             </span>
 
             <span class="login-bar-text">
-                <strong>Login atau daftar akun Findora</strong>
-                <span>Simpan profil dan data akun kamu di Findora.</span>
+                <strong>Log in or create a Findora account</strong>
+                <span>Save your profile and account details on Findora.</span>
             </span>
 
-            <span class="login-bar-action">Masuk &rarr;</span>
+            <span class="login-bar-action">Log in &rarr;</span>
         </a>
     @endguest
 

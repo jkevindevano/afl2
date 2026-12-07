@@ -1,7 +1,7 @@
 @extends('mainlayout')
 
 @section('title', 'Product | Findora')
-@section('description', 'Koleksi produk pilihan Findora. Tanya stok dan harga lewat WhatsApp.')
+@section('description', 'Findora\'s curated product collection. Ask about stock and prices via WhatsApp.')
 
 @section('main_content')
 
@@ -24,10 +24,10 @@
 
     <section class="product-section" id="catalog">
 
-        <nav class="product-filters" aria-label="Filter produk berdasarkan kategori">
+        <nav class="product-filters" aria-label="Filter products by category">
 
             <a href="{{ route('product').'#catalog' }}" @class(['product-filter', 'active' => $selectedCategory === null])>
-                All Product
+                All Products
             </a>
 
             @foreach ($categories as $category)
@@ -66,8 +66,11 @@
         </div>
 
         @if ($products->isEmpty())
-            <p class="product-empty">Belum ada produk pada kategori ini.</p>
+            <p class="product-empty">No products in this category yet.</p>
         @endif
+
+        {{-- Custom pagination view: Previous, page numbers, Next. --}}
+        {{ $products->links('pagination.product') }}
 
         <p class="product-note">
             Can't find what you're looking for? We take orders by request.

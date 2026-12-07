@@ -13,10 +13,10 @@
     @endif
 
     <div class="form-field">
-        <label for="category_id">Kategori</label>
+        <label for="category_id">Category</label>
 
         <select name="category_id" id="category_id" class="form-input" required>
-            <option value="">Pilih kategori</option>
+            <option value="">Select a category</option>
 
             @foreach ($categories as $category)
                 <option value="{{ $category->id }}" @selected((int) old('category_id', $product?->category_id) === $category->id)>
@@ -31,7 +31,7 @@
     </div>
 
     <div class="form-field">
-        <label for="name">Nama Produk</label>
+        <label for="name">Product Name</label>
 
         <input
             type="text"
@@ -39,7 +39,7 @@
             id="name"
             class="form-input"
             value="{{ old('name', $product?->name) }}"
-            placeholder="Contoh: Arsenal Varsity Jacket"
+            placeholder="Example: Arsenal Varsity Jacket"
             required
         >
 
@@ -49,12 +49,12 @@
     </div>
 
     <div class="form-field">
-        <label for="image">Gambar Produk</label>
+        <label for="image">Product Image</label>
 
         @if ($product?->image_url)
             <div class="admin-current-image">
                 <img src="{{ $product->image_url }}" alt="{{ $product->name }}">
-                <span>Gambar saat ini</span>
+                <span>Current image</span>
             </div>
         @endif
 
@@ -68,9 +68,9 @@
         >
 
         <span class="form-hint">
-            Format JPG, PNG, atau WEBP. Ukuran maksimal 4 MB.
+            JPG, PNG, or WEBP format. Maximum size 4 MB.
             @if ($isEditing)
-                Kosongkan jika tidak ingin mengganti gambar.
+                Leave blank if you don't want to change the image.
             @endif
         </span>
 
@@ -80,14 +80,14 @@
     </div>
 
     <div class="form-field">
-        <label for="description">Deskripsi Produk</label>
+        <label for="description">Product Description</label>
 
         <textarea
             name="description"
             id="description"
             class="form-input form-textarea"
             rows="5"
-            placeholder="Ceritakan bahan, ukuran, kondisi, dan detail menarik produk ini."
+            placeholder="Describe the material, size, condition, and standout details of this product."
             required
         >{{ old('description', $product?->description) }}</textarea>
 
@@ -99,11 +99,11 @@
     <div class="admin-form-actions">
 
         <button type="submit" class="form-button">
-            {{ $isEditing ? 'Simpan Perubahan' : 'Tambah Produk' }}
+            {{ $isEditing ? 'Save Changes' : 'Add Product' }}
         </button>
 
         <a href="{{ route('admin.products.index') }}" class="btn-secondary">
-            Batal
+            Cancel
         </a>
 
     </div>

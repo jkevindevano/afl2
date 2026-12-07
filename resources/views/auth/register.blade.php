@@ -9,7 +9,7 @@
     <h1 class="auth-title">Create <em>account.</em></h1>
 
     <p class="auth-subtitle">
-        Daftar untuk menyimpan profil dan data akun kamu.
+        Create an account to save your profile and account details.
     </p>
 
     <form method="POST" action="{{ route('register.store') }}" class="auth-form">

@@ -1,7 +1,7 @@
 @extends('mainlayout')
 
-@section('title', 'Testimoni | Findora')
-@section('description', 'Cerita pelanggan yang sudah berbelanja bersama Findora sejak 2018.')
+@section('title', 'Testimonials | Findora')
+@section('description', 'Stories from customers who have shopped with Findora since 2018.')
 
 @section('main_content')
 

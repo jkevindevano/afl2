@@ -26,15 +26,15 @@ class DataTest extends TestCase
 
     public function test_admin_can_see_all_users(): void
     {
-        $admin = User::factory()->admin()->create(['name' => 'Admin Findora']);
-        $user = User::factory()->create(['name' => 'User Biasa']);
+        $admin = User::factory()->admin()->create(['name' => 'Findora Admin']);
+        $user = User::factory()->create(['name' => 'Regular User']);
 
         $response = $this->actingAs($admin)->get(route('data.index'));
 
         $response->assertOk();
         $response->assertSee($admin->email);
         $response->assertSee($user->email);
-        $response->assertSee('User Biasa');
+        $response->assertSee('Regular User');
     }
 
     public function test_admin_can_delete_another_user(): void

@@ -37,8 +37,8 @@ class AccountTest extends TestCase
         $response = $this->actingAs($user)
             ->from(route('account.edit'))
             ->put(route('account.update'), [
-                'name' => 'Nama Baru',
-                'email' => 'baru@example.com',
+                'name' => 'New Name',
+                'email' => 'new@example.com',
             ]);
 
         $response->assertRedirect(route('account.edit'));
@@ -46,8 +46,8 @@ class AccountTest extends TestCase
 
         $this->assertDatabaseHas('users', [
             'id' => $user->id,
-            'name' => 'Nama Baru',
-            'email' => 'baru@example.com',
+            'name' => 'New Name',
+            'email' => 'new@example.com',
         ]);
     }
 

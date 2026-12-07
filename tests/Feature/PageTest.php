@@ -29,7 +29,7 @@ class PageTest extends TestCase
     {
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Login atau daftar akun Findora');
+            ->assertSee('Log in or create a Findora account');
     }
 
     public function test_home_page_hides_login_bar_for_authenticated_users(): void
@@ -39,7 +39,7 @@ class PageTest extends TestCase
         $this->actingAs($user)
             ->get(route('home'))
             ->assertOk()
-            ->assertDontSee('Login atau daftar akun Findora');
+            ->assertDontSee('Log in or create a Findora account');
     }
 
     public function test_product_page_lists_products_with_their_category(): void
@@ -74,36 +74,86 @@ class PageTest extends TestCase
 
     public function test_product_page_shows_category_filters(): void
     {
-        Category::factory()->create(['name' => 'Tas']);
-        Category::factory()->create(['name' => 'Tumbler']);
-        Category::factory()->create(['name' => 'Cosmetic']);
-        Category::factory()->create(['name' => 'Jaket']);
-        Category::factory()->create(['name' => 'Sendal']);
+        Category::factory()->create(['name' => 'Bags']);
+        Category::factory()->create(['name' => 'Tumblers']);
+        Category::factory()->create(['name' => 'Cosmetics']);
+        Category::factory()->create(['name' => 'Jackets']);
+        Category::factory()->create(['name' => 'Sandals']);
 
         $response = $this->get(route('product'));
 
         $response->assertOk();
-        $response->assertSee('All Product');
-        $response->assertSee('Tas');
-        $response->assertSee('Tumbler');
-        $response->assertSee('Cosmetic');
-        $response->assertSee('Jaket');
-        $response->assertSee('Sendal');
+        $response->assertSee('All Products');
+        $response->assertSee('Bags');
+        $response->assertSee('Tumblers');
+        $response->assertSee('Cosmetics');
+        $response->assertSee('Jackets');
+        $response->assertSee('Sandals');
     }
 
     public function test_product_page_can_be_filtered_by_category(): void
     {
-        $tas = Category::factory()->create(['name' => 'Tas']);
-        $tumbler = Category::factory()->create(['name' => 'Tumbler']);
+        $bags = Category::factory()->create(['name' => 'Bags']);
+        $tumblers = Category::factory()->create(['name' => 'Tumblers']);
 
-        $tasProduct = Product::factory()->for($tas)->create(['name' => 'Tas Pilihan']);
-        $tumblerProduct = Product::factory()->for($tumbler)->create(['name' => 'Tumbler Lain']);
+        $bagProduct = Product::factory()->for($bags)->create(['name' => 'Selected Bag']);
+        $tumblerProduct = Product::factory()->for($tumblers)->create(['name' => 'Other Tumbler']);
 
-        $response = $this->get(route('product', ['category' => $tas->id]));
+        $response = $this->get(route('product', ['category' => $bags->id]));
 
         $response->assertOk();
-        $response->assertSee($tasProduct->name);
+        $response->assertSee($bagProduct->name);
         $response->assertDontSee($tumblerProduct->name);
+    }
+
+    public function test_product_page_only_shows_three_products_per_page(): void
+    {
+        $products = collect(range(1, 4))->map(
+            fn (int $number) => Product::factory()->create(['name' => "Product {$number}"]),
+        );
+
+        $response = $this->get(route('product'));
+
+        $response->assertOk();
+        $response->assertSee($products[0]->name);
+        $response->assertSee($products[1]->name);
+        $response->assertSee($products[2]->name);
+        $response->assertDontSee($products[3]->name);
+        $response->assertSee('page=2', escape: false);
+    }
+
+    public function test_product_page_shows_the_remaining_products_on_the_second_page(): void
+    {
+        $products = collect(range(1, 4))->map(
+            fn (int $number) => Product::factory()->create(['name' => "Product {$number}"]),
+        );
+
+        $response = $this->get(route('product', ['page' => 2]));
+
+        $response->assertOk();
+        $response->assertSee($products[3]->name);
+        $response->assertDontSee($products[0]->name);
+        $response->assertDontSee($products[1]->name);
+        $response->assertDontSee($products[2]->name);
+    }
+
+    public function test_product_pagination_preserves_the_category_filter(): void
+    {
+        $bags = Category::factory()->create(['name' => 'Bags']);
+        $tumblers = Category::factory()->create(['name' => 'Tumblers']);
+
+        $bagProducts = collect(range(1, 4))->map(
+            fn (int $number) => Product::factory()->for($bags)->create(['name' => "Bag {$number}"]),
+        );
+
+        $tumblerProduct = Product::factory()->for($tumblers)->create(['name' => 'Other Tumbler']);
+
+        $response = $this->get(route('product', ['category' => $bags->id, 'page' => 2]));
+
+        $response->assertOk();
+        $response->assertSee($bagProducts[3]->name);
+        $response->assertDontSee($tumblerProduct->name);
+        $response->assertSee('category='.$bags->id, escape: false);
     }
 
     public function test_product_page_returns_not_found_for_an_unknown_category(): void
@@ -114,7 +164,7 @@ class PageTest extends TestCase
     public function test_regular_user_can_open_the_public_product_page(): void
     {
         $user = User::factory()->create();
-        $product = Product::factory()->create(['name' => 'Produk Untuk User']);
+        $product = Product::factory()->create(['name' => 'Product For User']);
 
         $response = $this->actingAs($user)->get(route('product'));
 

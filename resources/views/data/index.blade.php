@@ -1,7 +1,7 @@
 @extends('mainlayout')
 
-@section('title', 'Data User | Findora')
-@section('description', 'Halaman admin untuk melihat dan menghapus akun user Findora.')
+@section('title', 'User Data | Findora')
+@section('description', 'Admin page to view and delete Findora user accounts.')
 
 @section('main_content')
 
@@ -11,9 +11,9 @@
 
             <span class="eyebrow">ADMIN PANEL</span>
 
-            <h1>Data <em>User.</em></h1>
+            <h1>User <em>Data.</em></h1>
 
-            <p>Semua akun yang sudah terdaftar di Findora.</p>
+            <p>All registered Findora accounts.</p>
 
         </div>
 
@@ -31,12 +31,12 @@
 
                 <thead>
                     <tr>
-                        <th>No</th>
-                        <th>Nama</th>
+                        <th>No.</th>
+                        <th>Name</th>
                         <th>Email</th>
                         <th>Role</th>
-                        <th>Tanggal Daftar</th>
-                        <th>Aksi</th>
+                        <th>Joined Date</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
 
@@ -54,15 +54,15 @@
                             <td>{{ $user->created_at->format('d M Y') }}</td>
                             <td>
                                 @if ($user->id === auth()->id())
-                                    <span class="data-muted">Akun kamu</span>
+                                    <span class="data-muted">Your account</span>
                                 @else
-                                    <form method="POST" action="{{ route('data.destroy', $user) }}" onsubmit="return confirm('Hapus akun {{ $user->name }}?')">
+                                    <form method="POST" action="{{ route('data.destroy', $user) }}" onsubmit="return confirm('Delete account {{ $user->name }}?')">
 
                                         @csrf
                                         @method('DELETE')
 
                                         <button type="submit" class="btn-small-danger">
-                                            Hapus
+                                            Delete
                                         </button>
 
                                     </form>
@@ -71,7 +71,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="data-empty">Belum ada user yang terdaftar.</td>
+                            <td colspan="6" class="data-empty">No registered users yet.</td>
                         </tr>
                     @endforelse
                 </tbody>

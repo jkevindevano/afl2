@@ -24,7 +24,7 @@ class AuthController extends Controller
 
         if (! Auth::attempt($credentials)) {
             return back()
-                ->withErrors(['email' => 'Email atau password salah.'])
+                ->withErrors(['email' => 'The email or password is incorrect.'])
                 ->onlyInput('email');
         }
 
@@ -32,7 +32,7 @@ class AuthController extends Controller
 
         return redirect()
             ->route('account.edit')
-            ->with('success', 'Login berhasil.');
+            ->with('success', 'Logged in successfully.');
     }
 
     public function showRegister(): View
@@ -55,7 +55,7 @@ class AuthController extends Controller
 
         return redirect()
             ->route('account.edit')
-            ->with('success', 'Akun berhasil dibuat.');
+            ->with('success', 'Account created successfully.');
     }
 
     public function logout(Request $request): RedirectResponse
@@ -67,6 +67,6 @@ class AuthController extends Controller
 
         return redirect()
             ->route('login')
-            ->with('success', 'Kamu sudah logout.');
+            ->with('success', 'You have been logged out.');
     }
 }

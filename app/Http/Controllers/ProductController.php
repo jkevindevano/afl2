@@ -9,22 +9,35 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
+    /**
+     * Number of products shown on each catalog page.
+     */
+    private const PRODUCTS_PER_PAGE = 3;
+
     public function index(Request $request): View
     {
         abort_if($request->user()?->is_admin, 403);
 
         $categories = Category::orderBy('name')->get();
         $selectedCategory = null;
-        $products = Product::with('category');
 
+        // Start with every product, in a stable order.
+        $productsQuery = Product::with('category')->orderBy('id');
+
+        // Only filter the query when the visitor clicks a category.
         if ($request->filled('category')) {
             $selectedCategory = Category::findOrFail($request->integer('category'));
-            $products->whereBelongsTo($selectedCategory);
+            $productsQuery->whereBelongsTo($selectedCategory);
         }
+
+        // Paginate after filtering so the page count matches the result.
+        $products = $productsQuery
+            ->paginate(self::PRODUCTS_PER_PAGE)
+            ->withQueryString();
 
         return view('product', [
             'categories' => $categories,
-            'products' => $products->get(),
+            'products' => $products,
             'selectedCategory' => $selectedCategory,
         ]);
     }

@@ -15,7 +15,7 @@ Route::redirect('/home', '/');
 Route::get('/product', [ProductController::class, 'index'])->name('product');
 Route::get('/testimoni', [TestimonialController::class, 'index'])->name('testimoni');
 
-// Hanya untuk user yang belum login.
+// Guests only.
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.store');
@@ -23,18 +23,18 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'register'])->name('register.store');
 });
 
-// Hanya untuk user yang sudah login.
+// Authenticated users only.
 Route::middleware('auth')->group(function () {
     Route::get('/account', [AccountController::class, 'edit'])->name('account.edit');
     Route::put('/account', [AccountController::class, 'update'])->name('account.update');
     Route::delete('/account', [AccountController::class, 'destroy'])->name('account.destroy');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    // Hanya admin yang bisa membuka halaman Data.
+    // Admins only: user data page.
     Route::get('/data', [DataController::class, 'index'])->name('data.index');
     Route::delete('/data/{user}', [DataController::class, 'destroy'])->name('data.destroy');
 
-    // Hanya admin yang bisa mengelola produk.
+    // Admins only: product management.
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
         Route::resource('products', AdminProductController::class)->except('show');
     });

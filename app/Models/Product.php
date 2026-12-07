@@ -19,7 +19,7 @@ class Product extends Model
     ];
 
     /**
-     * URL gambar produk, baik gambar bawaan maupun hasil upload admin.
+     * Image URL for both seeded images and admin uploads.
      */
     public function getImageUrlAttribute(): string
     {
@@ -31,7 +31,7 @@ class Product extends Model
     }
 
     /**
-     * Setiap produk dimiliki oleh satu kategori.
+     * Each product belongs to one category.
      */
     public function category(): BelongsTo
     {
@@ -39,11 +39,11 @@ class Product extends Model
     }
 
     /**
-     * Buat link WhatsApp berisi pesan tanya produk.
+     * Build a WhatsApp link with a product question message.
      */
     public function whatsappLink(): string
     {
-        $message = 'Halo Kak Evaa, saya mau tanya tentang '.$this->name;
+        $message = 'Hi Evaa, I would like to ask about '.$this->name;
 
         return config('services.whatsapp.url').'?text='.rawurlencode($message);
     }

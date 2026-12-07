@@ -15,7 +15,7 @@ class Category extends Model
     ];
 
     /**
-     * Satu kategori memiliki banyak produk.
+     * A category has many products.
      */
     public function products(): HasMany
     {

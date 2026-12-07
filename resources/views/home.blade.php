@@ -1,7 +1,7 @@
 @extends('mainlayout')
 
 @section('title', 'Home | Findora')
-@section('description', 'Findora personal shopping dan jasa titip. Discover more, shop easier.')
+@section('description', 'Findora personal shopping and proxy buying. Discover more, shop easier.')
 
 @section('main_content')
 
@@ -28,7 +28,7 @@
             </div>
 
             <div class="hero-note">
-                PERSONAL SHOPPING &amp; JASA TITIP
+                PERSONAL SHOPPING &amp; PROXY BUYING
             </div>
 
         </div>
@@ -59,7 +59,7 @@
         <p>
             Welcome to Findora, your personal shopping companion.
             Discover a convenient way to explore unique finds
-            and learn more about our jasa titip service.
+            and learn more about our personal shopping service.
         </p>
 
     </section>
@@ -81,7 +81,7 @@
             </h2>
 
             <p>
-                Findora is a personal shopping and jasa titip
+                Findora is a personal shopping and proxy buying
                 brand that helps customers discover products
                 from various shopping collections.
             </p>
@@ -133,7 +133,7 @@
                 <h3>Stay Updated</h3>
                 <p>
                     Follow our Instagram to discover
-                    the latest collection and jastip information.
+                    the latest collection and personal shopping updates.
                 </p>
             </div>
 

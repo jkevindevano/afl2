@@ -1,7 +1,7 @@
 @extends('mainlayout')
 
-@section('title', 'Tambah Produk | Findora')
-@section('description', 'Tambahkan produk baru ke katalog Findora.')
+@section('title', 'Add Product | Findora')
+@section('description', 'Add a new product to the Findora catalog.')
 
 @section('main_content')
 
@@ -11,9 +11,9 @@
 
             <span class="eyebrow">ADMIN PANEL</span>
 
-            <h1>Tambah <em>Produk.</em></h1>
+            <h1>Add <em>Product.</em></h1>
 
-            <p>Isi data produk, unggah gambar, dan tulis deskripsi yang menarik.</p>
+            <p>Fill in the product details, upload an image, and write an engaging description.</p>
 
         </div>
 

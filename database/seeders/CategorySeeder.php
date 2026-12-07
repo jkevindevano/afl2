@@ -10,11 +10,11 @@ class CategorySeeder extends Seeder
     public function run(): void
     {
         $categories = [
-            'Jaket',
-            'Cosmetic',
-            'Sendal',
-            'Tas',
-            'Tumbler',
+            'Jackets',
+            'Cosmetics',
+            'Sandals',
+            'Bags',
+            'Tumblers',
         ];
 
         foreach ($categories as $categoryName) {

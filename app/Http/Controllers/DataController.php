@@ -24,12 +24,12 @@ class DataController extends Controller
 
         if ($user->id === $request->user()->id) {
             return back()->withErrors([
-                'delete' => 'Kamu tidak bisa menghapus akun sendiri dari halaman Data.',
+                'delete' => 'You cannot delete your own account from the User Data page.',
             ]);
         }
 
         $user->delete();
 
-        return back()->with('success', 'Akun '.$user->name.' berhasil dihapus.');
+        return back()->with('success', 'Account '.$user->name.' was deleted successfully.');
     }
 }

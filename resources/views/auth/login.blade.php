@@ -9,7 +9,7 @@
     <h1 class="auth-title">Welcome <em>back.</em></h1>
 
     <p class="auth-subtitle">
-        Masuk untuk mengelola akun Findora kamu.
+        Log in to manage your Findora account.
     </p>
 
     <form method="POST" action="{{ route('login.store') }}" class="auth-form">

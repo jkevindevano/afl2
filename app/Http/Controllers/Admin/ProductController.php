@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Storage;
 class ProductController extends Controller
 {
     /**
-     * Display a listing of the products.
+     * Display a list of products.
      */
     public function index(): View
     {
@@ -25,7 +25,7 @@ class ProductController extends Controller
     }
 
     /**
-     * Show the form for creating a new product.
+     * Show the form for creating a product.
      */
     public function create(): View
     {
@@ -36,22 +36,22 @@ class ProductController extends Controller
     }
 
     /**
-     * Store a newly created product.
+     * Save a new product.
      */
     public function store(StoreProductRequest $request): RedirectResponse
     {
-        $validated = $request->validated();
-        $validated['image'] = $this->storeImage($request->file('image'));
+        $productData = $request->validated();
 
-        Product::create($validated);
+        // Save the uploaded image and store its path in the product data.
+        $productData['image'] = $this->storeImage($request->file('image'));
 
-        return redirect()
-            ->route('admin.products.index')
-            ->with('success', 'Produk berhasil ditambahkan.');
+        Product::create($productData);
+
+        return $this->redirectToProductList('Product added successfully.');
     }
 
     /**
-     * Show the form for editing the given product.
+     * Show the form for editing a product.
      */
     public function edit(Product $product): View
     {
@@ -62,52 +62,66 @@ class ProductController extends Controller
     }
 
     /**
-     * Update the given product.
+     * Save changes to an existing product.
      */
     public function update(UpdateProductRequest $request, Product $product): RedirectResponse
     {
-        $validated = $request->validated();
-        $previousImage = $product->image;
+        $productData = $request->validated();
+        $hasNewImage = $request->hasFile('image');
+        $oldImage = $product->image;
 
-        if ($request->hasFile('image')) {
-            $validated['image'] = $this->storeImage($request->file('image'));
+        if ($hasNewImage) {
+            $productData['image'] = $this->storeImage($request->file('image'));
         }
 
-        $product->update($validated);
+        $product->update($productData);
 
-        if ($request->hasFile('image')) {
-            $this->deleteImage($previousImage);
+        // Delete the old image only after the product was updated successfully.
+        if ($hasNewImage) {
+            $this->deleteImage($oldImage);
         }
 
-        return redirect()
-            ->route('admin.products.index')
-            ->with('success', 'Produk berhasil diperbarui.');
+        return $this->redirectToProductList('Product updated successfully.');
     }
 
     /**
-     * Remove the given product.
+     * Delete a product and its uploaded image.
      */
     public function destroy(Product $product): RedirectResponse
     {
         $image = $product->image;
-        $product->delete();
 
+        $product->delete();
         $this->deleteImage($image);
 
-        return redirect()
-            ->route('admin.products.index')
-            ->with('success', 'Produk berhasil dihapus.');
+        return $this->redirectToProductList('Product deleted successfully.');
     }
 
+    /**
+     * Store an uploaded image in the public disk.
+     */
     private function storeImage(UploadedFile $image): string
     {
         return $image->store('products', 'public');
     }
 
+    /**
+     * Delete an uploaded image, but leave the seeded images untouched.
+     */
     private function deleteImage(string $image): void
     {
         if (str_starts_with($image, 'products/')) {
             Storage::disk('public')->delete($image);
         }
+    }
+
+    /**
+     * Redirect back to the product list with a success message.
+     */
+    private function redirectToProductList(string $message): RedirectResponse
+    {
+        return redirect()
+            ->route('admin.products.index')
+            ->with('success', $message);
     }
 }

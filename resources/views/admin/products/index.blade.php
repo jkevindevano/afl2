@@ -1,7 +1,7 @@
 @extends('mainlayout')
 
-@section('title', 'Kelola Produk | Findora')
-@section('description', 'Halaman admin untuk menambah, mengubah, dan menghapus produk Findora.')
+@section('title', 'Manage Products | Findora')
+@section('description', 'Admin page to add, edit, and delete Findora products.')
 
 @section('main_content')
 
@@ -12,12 +12,12 @@
             <div>
                 <span class="eyebrow">ADMIN PANEL</span>
 
-                <h1>Kelola <em>Produk.</em></h1>
+                <h1>Manage <em>Products.</em></h1>
 
-                <p>Tambahkan produk baru, ubah gambar atau deskripsi, dan hapus produk yang sudah tidak tersedia.</p>
+                <p>Add new products, update images or descriptions, and remove products that are no longer available.</p>
             </div>
 
-            <a href="{{ route('admin.products.create') }}" class="btn-primary">Tambah Produk</a>
+            <a href="{{ route('admin.products.create') }}" class="btn-primary">Add Product</a>
 
         </div>
 
@@ -31,12 +31,12 @@
 
                 <thead>
                     <tr>
-                        <th>No</th>
-                        <th>Gambar</th>
-                        <th>Nama</th>
-                        <th>Kategori</th>
-                        <th>Deskripsi</th>
-                        <th>Aksi</th>
+                        <th>No.</th>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
 
@@ -57,13 +57,13 @@
                                         Edit
                                     </a>
 
-                                    <form method="POST" action="{{ route('admin.products.destroy', $product) }}" onsubmit="return confirm('Hapus produk {{ $product->name }}?')">
+                                    <form method="POST" action="{{ route('admin.products.destroy', $product) }}" onsubmit="return confirm('Delete product {{ $product->name }}?')">
 
                                         @csrf
                                         @method('DELETE')
 
                                         <button type="submit" class="btn-small-danger">
-                                            Hapus
+                                            Delete
                                         </button>
 
                                     </form>
@@ -73,7 +73,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="data-empty">Belum ada produk. Tambahkan produk pertama kamu.</td>
+                            <td colspan="6" class="data-empty">No products yet. Add your first product.</td>
                         </tr>
                     @endforelse
                 </tbody>
