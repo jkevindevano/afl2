@@ -23,9 +23,14 @@
             @forelse ($testimonials as $testimonial)
                 <div class="testimonial-card">
 
-                    <div class="testimonial-avatar">
-                        {{ mb_substr($testimonial->name, 0, 1) }}
-                    </div>
+                <div class="testimonial-avatar">
+                    {{ mb_substr($testimonial->name, 0, 1) }}
+                </div>
+
+                <h3>{{ $testimonial->name }}</h3>
+
+                <span class="testimonial-quote-mark">&ldquo;</span>
+                <p class="testimonial-text">"{{ $testimonial->testimonial }}"</p>
 
                     <h3>{{ $testimonial->name }}</h3>
 

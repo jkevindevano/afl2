@@ -1,25 +1,36 @@
 <?php
 
 namespace App\Models;
+
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
 class Product extends Model
 {
     use HasFactory;
+
     protected $fillable = [
+        'category_id',
         'name',
-        'category',
         'image',
         'description',
     ];
-    public static function getAll()
+
+    /**
+     * Setiap produk dimiliki oleh satu kategori.
+     */
+    public function category(): BelongsTo
     {
-        return self::all();
+        return $this->belongsTo(Category::class);
     }
-    
-    public static function whatsappLink(string $productName): string
+
+    /**
+     * Buat link WhatsApp berisi pesan tanya produk.
+     */
+    public function whatsappLink(): string
     {
-        $message = 'Halo Kak Evaa, saya mau tanya tentang '.$productName;
+        $message = 'Halo Kak Evaa, saya mau tanya tentang '.$this->name;
 
         return config('services.whatsapp.url').'?text='.rawurlencode($message);
     }

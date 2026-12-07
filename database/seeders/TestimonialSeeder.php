@@ -2,26 +2,14 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\Testimonial;
+use Illuminate\Database\Seeder;
 
 class TestimonialSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-       $testimonials = [
-            [
-                'name' => 'Budi Santoso',
-                'testimonial' => 'Pelayanan sangat cepat dan hasil website sangat memuaskan!',
-            ],
-            [
-                'name' => 'Siti Rahma',
-                'testimonial' => 'Sangat profesional, fiturnya lengkap dan mudah digunakan.',
-            ],
+        $testimonials = [
             [
                 'name' => 'John Doe',
                 'testimonial' => 'This product exceeded my expectations! Highly recommend it to everyone.',
@@ -36,6 +24,11 @@ class TestimonialSeeder extends Seeder
             ],
         ];
 
-        
+        foreach ($testimonials as $testimonial) {
+            Testimonial::updateOrCreate(
+                ['name' => $testimonial['name']],
+                ['testimonial' => $testimonial['testimonial']],
+            );
+        }
     }
 }

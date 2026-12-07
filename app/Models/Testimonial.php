@@ -4,6 +4,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+
 class Testimonial extends Model
 {
     use HasFactory;
@@ -12,9 +13,4 @@ class Testimonial extends Model
         'name',
         'testimonial',
     ];
-
-    public static function getAll()
-    {
-        return self::all()->toArray();
-    }
 }
