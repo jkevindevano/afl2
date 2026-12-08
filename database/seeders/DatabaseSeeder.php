@@ -16,7 +16,8 @@ class DatabaseSeeder extends Seeder
             ['email' => 'test@example.com'],
             [
                 'name' => 'Test User',
-                'password' => 'password',
+                'password' => 'asdfghjkl',
+                'is_admin' => true
             ],
         );
 
