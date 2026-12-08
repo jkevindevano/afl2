@@ -1,7 +1,6 @@
 @if ($paginator->hasPages())
     <nav class="product-pagination" aria-label="Product page navigation">
 
-        {{-- Previous page --}}
         @if ($paginator->onFirstPage())
             <span class="product-page is-disabled">Previous</span>
         @else
@@ -10,7 +9,6 @@
             </a>
         @endif
 
-        {{-- Page numbers --}}
         @foreach ($paginator->getUrlRange(1, $paginator->lastPage()) as $page => $url)
             @if ($page === $paginator->currentPage())
                 <span class="product-page is-active" aria-current="page">{{ $page }}</span>
@@ -19,7 +17,6 @@
             @endif
         @endforeach
 
-        {{-- Next page --}}
         @if ($paginator->hasMorePages())
             <a href="{{ $paginator->nextPageUrl() }}#catalog" class="product-page" rel="next">
                 Next

@@ -91,7 +91,6 @@
             <p class="product-empty">No products in this category yet.</p>
         @endif
 
-        {{-- Custom pagination view: Previous, page numbers, Next. --}}
         {{ $products->links('pagination.product') }}
 
         <p class="product-note">

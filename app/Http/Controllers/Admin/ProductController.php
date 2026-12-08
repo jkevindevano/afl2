@@ -14,9 +14,6 @@ use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
-    /**
-     * Display a list of products.
-     */
     public function index(): View
     {
         $products = Product::with('category')->latest()->get();
@@ -24,9 +21,6 @@ class ProductController extends Controller
         return view('admin.products.index', compact('products'));
     }
 
-    /**
-     * Show the form for creating a product.
-     */
     public function create(): View
     {
         return view('admin.products.create', [
@@ -35,14 +29,10 @@ class ProductController extends Controller
         ]);
     }
 
-    /**
-     * Save a new product.
-     */
     public function store(StoreProductRequest $request): RedirectResponse
     {
         $productData = $request->validated();
 
-        // Save the uploaded image and store its path in the product data.
         $productData['image'] = $this->storeImage($request->file('image'));
 
         Product::create($productData);
@@ -50,9 +40,6 @@ class ProductController extends Controller
         return $this->redirectToProductList('Product added successfully.');
     }
 
-    /**
-     * Show the form for editing a product.
-     */
     public function edit(Product $product): View
     {
         return view('admin.products.edit', [
@@ -61,9 +48,6 @@ class ProductController extends Controller
         ]);
     }
 
-    /**
-     * Save changes to an existing product.
-     */
     public function update(UpdateProductRequest $request, Product $product): RedirectResponse
     {
         $productData = $request->validated();
@@ -76,7 +60,6 @@ class ProductController extends Controller
 
         $product->update($productData);
 
-        // Delete the old image only after the product was updated successfully.
         if ($hasNewImage) {
             $this->deleteImage($oldImage);
         }
@@ -84,9 +67,6 @@ class ProductController extends Controller
         return $this->redirectToProductList('Product updated successfully.');
     }
 
-    /**
-     * Delete a product and its uploaded image.
-     */
     public function destroy(Product $product): RedirectResponse
     {
         $image = $product->image;
@@ -97,17 +77,11 @@ class ProductController extends Controller
         return $this->redirectToProductList('Product deleted successfully.');
     }
 
-    /**
-     * Store an uploaded image in the public disk.
-     */
     private function storeImage(UploadedFile $image): string
     {
         return $image->store('products', 'public');
     }
 
-    /**
-     * Delete an uploaded image, but leave the seeded images untouched.
-     */
     private function deleteImage(string $image): void
     {
         if (str_starts_with($image, 'products/')) {
@@ -115,9 +89,6 @@ class ProductController extends Controller
         }
     }
 
-    /**
-     * Redirect back to the product list with a success message.
-     */
     private function redirectToProductList(string $message): RedirectResponse
     {
         return redirect()

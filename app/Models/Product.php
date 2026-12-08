@@ -18,9 +18,6 @@ class Product extends Model
         'description',
     ];
 
-    /**
-     * Image URL for both seeded images and admin uploads.
-     */
     public function getImageUrlAttribute(): string
     {
         if (str_starts_with($this->image, 'products/')) {
@@ -30,17 +27,11 @@ class Product extends Model
         return asset('mydesign/images/'.$this->image);
     }
 
-    /**
-     * Each product belongs to one category.
-     */
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
-    /**
-     * Build a WhatsApp link with a product question message.
-     */
     public function whatsappLink(): string
     {
         $message = 'Hi Evaa, I would like to ask about '.$this->name;
