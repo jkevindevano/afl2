@@ -31,11 +31,6 @@
 
                 <span class="testimonial-quote-mark">&ldquo;</span>
                 <p class="testimonial-text">"{{ $testimonial->testimonial }}"</p>
-
-                    <h3>{{ $testimonial->name }}</h3>
-
-                    <span class="testimonial-quote-mark">&ldquo;</span>
-                    <p class="testimonial-text">"{{ $testimonial->testimonial }}"</p>
                     
                     @if (!empty($testimonial->items))
                         <div class="testimonial-items">
